@@ -1,12 +1,13 @@
-import React, { useEffect, useState, ChangeEvent, FormEvent } from 'react';
-import { Link, useHistory } from 'react-router-dom';
+import { useEffect, useState, type ChangeEvent, type SubmitEvent } from 'react';
+import { Link, useNavigate } from 'react-router';
 import { FiArrowLeft } from 'react-icons/fi';
-import { Map, TileLayer, Marker } from 'react-leaflet';
+import { MapContainer, Marker, TileLayer, useMapEvents } from 'react-leaflet';
 import api from '../../services/api';
 import axios from 'axios';
-import { LeafletMouseEvent } from 'leaflet';
+import type { LeafletMouseEvent } from 'leaflet';
 
 import Dropzone from '../../components/Dropzone';
+import mapIcon from '../../utils/mapIcon';
 
 import './styles.css';
 
@@ -24,6 +25,16 @@ interface IBGEUFResponse {
 
 interface IBGECityResponse {
     nome: string;
+}
+
+interface MapClickProps {
+    onClick: (event: LeafletMouseEvent) => void;
+}
+
+const MapClick = ({ onClick }: MapClickProps) => {
+    useMapEvents({ click: onClick });
+
+    return null;
 }
 
 const CreatePoint = () => {
@@ -46,7 +57,7 @@ const CreatePoint = () => {
     const [selectedPosition, setSelectedPosition] = useState<[number, number]>([0, 0]);
     const [selectedFile, setSelectedFile] = useState<File>();
 
-    const history = useHistory();
+    const navigate = useNavigate();
 
     useEffect(() => {
         navigator.geolocation.getCurrentPosition(position => {
@@ -122,7 +133,7 @@ const CreatePoint = () => {
         }
     }
 
-    async function handleSubmit(event: FormEvent) {
+    async function handleSubmit(event: SubmitEvent) {
         event.preventDefault();
 
         const { name, email, whatsapp } = formData;
@@ -151,7 +162,7 @@ const CreatePoint = () => {
 
         alert('Ponto de coleta criado!');
 
-        history.push('/');
+        navigate('/');
     }
 
     return (
@@ -213,13 +224,14 @@ const CreatePoint = () => {
                         <span>Selecione o endereço no mapa</span>
                     </legend>
                     { initialPosition[0] !== 0 && (
-                        <Map center={initialPosition} zoom={19.75} onClick={handleMapCLick}>
+                        <MapContainer center={initialPosition} zoom={18}>
+                            <MapClick onClick={handleMapCLick} />
                             <TileLayer
-                                attribution='&amp;copy <a href="http://osm.org/copyright">OpenStreetMap</a> contributors'
-                                url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+                                attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+                                url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
                             />
-                            <Marker position={selectedPosition} />
-                        </Map>
+                            <Marker icon={mapIcon} position={selectedPosition} />
+                        </MapContainer>
                     )}
                     <div className="field-group">
                         <div className="field">

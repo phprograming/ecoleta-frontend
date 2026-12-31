@@ -1,7 +1,7 @@
-import React, { useEffect, useState } from 'react';
-import { Link, useHistory } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Link } from 'react-router';
 import { FiArrowLeft } from 'react-icons/fi';
-import { Map, TileLayer, Marker } from 'react-leaflet';
+import { MapContainer, TileLayer } from 'react-leaflet';
 
 import './styles.css';
 
@@ -10,8 +10,6 @@ import logo from '../../assets/logo.svg';
 const ViewPoint = () => {
     
     const [initialPosition, setInitialPosition] = useState<[number, number]>([0, 0]);
-
-    const history = useHistory();
 
     useEffect(() => {
         navigator.geolocation.getCurrentPosition(position => {
@@ -38,12 +36,12 @@ const ViewPoint = () => {
                 <fieldset>
 
                     { initialPosition[0] !== 0 && (
-                        <Map center={initialPosition} zoom={19.75} onClick={() => {}}>
+                        <MapContainer center={initialPosition} zoom={18}>
                             <TileLayer
-                                attribution='&amp;copy <a href="http://osm.org/copyright">OpenStreetMap</a> contributors'
-                                url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+                                attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+                                url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
                             />
-                        </Map>
+                        </MapContainer>
                     )}
                 </fieldset>
 

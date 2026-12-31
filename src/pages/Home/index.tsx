@@ -1,6 +1,5 @@
-import React from 'react';
 import { FiLogIn } from 'react-icons/fi';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 
 import './styles.css';
 
@@ -15,7 +14,7 @@ const Home = () => {
                 </header>
 
                 <main>
-                    <h1>Seus marketplace de coleta de resíduos.</h1>
+                    <h1>Seu marketplace de coleta de resíduos.</h1>
                     <p>Ajudamos pessoas a encontrarem pontos de coleta de forma eficiente.</p>
 
                     <Link to="/create-point">

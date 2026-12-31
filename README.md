@@ -12,22 +12,20 @@ Interface web para cadastrar pontos de coleta de resíduos recicláveis.
 
 ## Tecnologias
 
-React · TypeScript · React Router · Leaflet · Axios
+React 19 · TypeScript · Vite · React Router · Leaflet · Axios
 
 ## Como executar
 
-Inicie antes a [API](https://github.com/phprograming/ecoleta-backend).
+Requer Node.js 22. Inicie antes a [API](https://github.com/phprograming/ecoleta-backend).
 
 ```bash
 git clone https://github.com/phprograming/ecoleta-frontend.git
 cd ecoleta-frontend
 npm install
-npm start
+npm run dev      # http://localhost:5173
 ```
 
-Use `REACT_APP_API_URL` se a API não estiver em `http://localhost:3333`.
-
-O projeto usa `react-scripts` 3. Em Node.js 17 ou superior, defina `NODE_OPTIONS=--openssl-legacy-provider`.
+Use `VITE_API_URL` se a API não estiver em `http://localhost:3333`.
 
 ## Sobre
 
