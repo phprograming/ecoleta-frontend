@@ -4,7 +4,7 @@ import { FiArrowLeft } from 'react-icons/fi';
 import { Map, TileLayer, Marker } from 'react-leaflet';
 import api from '../../services/api';
 import axios from 'axios';
-import { LeafletMouseEvent, latLng } from 'leaflet';
+import { LeafletMouseEvent } from 'leaflet';
 
 import Dropzone from '../../components/Dropzone';
 

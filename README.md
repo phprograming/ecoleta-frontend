@@ -1,31 +1,36 @@
-## 💻 Projeto - Ecoleta 
-[![HitCount](https://hits.dwyl.com/phprograming/nlw-01.svg)](https://hits.dwyl.com/phprograming/nlw-01)
+# Ecoleta Web
 
-<h1 align="center">
-    <img alt="Example" title="Example" src=".github/capa.svg" width="450px" />
-</h1>
+Interface web para cadastrar pontos de coleta de resíduos recicláveis.
 
-O Ecoleta é um marketplace que ajuda pessoas a encontrarem pontos de coleta de resíduos de forma eficiente.
+![Ecoleta](.github/capa.svg)
 
-## 🚀 Technology
+## Funcionalidades
 
-Esse projeto foi desenvolvido com as seguintes tecnologias:
+- Cadastro de ponto de coleta com foto por arrastar e soltar
+- Escolha da localização no mapa
+- Estados e cidades carregados da API do IBGE
 
-- [x] [Node.js](https://nodejs.org/en/)
-- [x] [React](https://reactjs.org)
-- [x] [React Native](https://facebook.github.io/react-native/)
-- [x] [Expo](https://expo.io/)
+## Tecnologias
 
-## Participants
+React · TypeScript · React Router · Leaflet · Axios
 
-### Author
+## Como executar
 
-- [x] [Diego Fernandes - Rocketseat](https://github.com/Rocketseat)
+Inicie antes a [API](https://github.com/phprograming/ecoleta-backend).
 
-### Reproduzido por:
+```bash
+git clone https://github.com/phprograming/ecoleta-frontend.git
+cd ecoleta-frontend
+npm install
+npm start
+```
 
-- [x] [Paulo Henrique Barbosa Santos](https://www.linkedin.com/in/paulo-henrique-barbosa/)
+Use `REACT_APP_API_URL` se a API não estiver em `http://localhost:3333`.
 
-## Contributing
+O projeto usa `react-scripts` 3. Em Node.js 17 ou superior, defina `NODE_OPTIONS=--openssl-legacy-provider`.
 
-Projeto construído durante a semana Next Level Week #1 da Rocketseat
+## Sobre
+
+Projeto de estudo feito a partir da Next Level Week 1 da Rocketseat.
+
+Desenvolvido por **Paulo Henrique Barbosa Santos** · [LinkedIn](https://www.linkedin.com/in/paulo-henrique-barbosa/) · [GitHub](https://github.com/phprograming)
